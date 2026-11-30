@@ -9,24 +9,30 @@ const steps = [
   {
     n: '01',
     title: 'Configura tu espacio',
-    text: 'Tu academia recibe su propio subdominio, su identidad visual y su estructura de ciclos, cursos y grupos.'
+    text: 'Organiza tus ciclos, cursos y grupos en el subdominio de tu academia.',
+    href: '/plataforma/gestion-academica/',
+    linkLabel: 'Explorar matrículas y grupos'
   },
   {
     n: '02',
-    title: 'Importa el ciclo',
-    text: 'Carga el padrón de alumnos por CSV, registra a los docentes y arma el horario semanal de cada grupo.'
+    title: 'Prepara el horario',
+    text: 'Registra a tus docentes y arma el horario semanal por grupo. Desde el Plan Básico también puedes importar el padrón de alumnos por CSV.',
+    href: '/plataforma/horarios-y-asistencia/',
+    linkLabel: 'Explorar horarios y asistencia'
   },
   {
     n: '03',
-    title: 'Empieza a operar',
-    text: 'Asistencia, materiales, tareas y evaluaciones desde el primer día. Los reportes se llenan solos.'
+    title: 'Empieza las clases',
+    text: 'Publica materiales y tareas, registra la asistencia y revisa el avance de cada grupo en los reportes.',
+    href: '/plataforma/contenido-y-tareas/',
+    linkLabel: 'Explorar materiales y tareas'
   }
 ];
 ---
 
 <MarketingLayout
-  title="Para academias | Klassia"
-  description="Klassia organiza la operación de una academia preuniversitaria y conecta administración, docentes y estudiantes sobre la misma información."
+  title="Cómo organizar un ciclo preuniversitario | Klassia"
+  description="Prepara un ciclo preuniversitario con Klassia. Organiza matrículas, grupos y horarios, y da seguimiento a la asistencia desde el primer día."
   active="academies"
   path="/para-academias/"
 >
@@ -34,14 +40,14 @@ const steps = [
     <div class="container illustrated-layout">
       <div class="sub-hero-copy">
         <p class="eyebrow">Para academias preuniversitarias</p>
-        <h1>Una operación clara deja más espacio para <em>enseñar.</em></h1>
+        <h1>Organiza tu próximo <em>ciclo preuniversitario</em></h1>
         <p class="lead">
-          Klassia no es un software corporativo adaptado al aula. Está diseñada alrededor de los
-          ciclos, grupos, cursos y horarios reales de una academia que prepara postulantes.
+          Prepara las matrículas, los grupos y los horarios en Klassia. Desde el primer día,
+          docentes y coordinación pueden ver la asistencia de cada grupo.
         </p>
         <div class="hero-actions" style="justify-content: flex-start;">
           <a class="button button-lime" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
-            Conversemos sobre tu academia
+            Solicitar demo por WhatsApp
           </a>
         </div>
       </div>
@@ -54,7 +60,7 @@ const steps = [
     <div class="container">
       <div class="section-head centered">
         <p class="eyebrow">Cómo empieza</p>
-        <h2>Lo importante no es digitalizar más. <em>Es conectar mejor.</em></h2>
+        <h2>De la configuración <em>al primer día de clases</em></h2>
         <p class="lead">
           La información se registra una vez y acompaña el recorrido del alumno entre administración,
           aula y seguimiento. No hay un segundo sistema que alguien tenga que mantener al día.
@@ -68,6 +74,7 @@ const steps = [
               <b>{step.n}</b>
               <h3>{step.title}</h3>
               <p>{step.text}</p>
+              <a class="text-link" href={step.href}>{step.linkLabel} <Icon name="arrow" size={15} /></a>
             </article>
           ))
         }

@@ -37,7 +37,7 @@ export const modules: Module[] = [
     slug: 'gestion-academica',
     name: 'Gestión académica',
     eyebrow: 'Personas y grupos',
-    headline: 'Cada alumno, en un solo expediente.',
+    headline: 'Matrículas y grupos para academias',
     tagline: 'Alumnos, docentes y grupos sin archivos paralelos.',
     summary:
       'Matrículas, traslados, asignación de cursos e importación masiva de alumnos desde un mismo lugar. El estado de cada estudiante deja de vivir en un archivo que alguien tiene que actualizar a mano.',
@@ -60,7 +60,7 @@ export const modules: Module[] = [
     slug: 'horarios-y-asistencia',
     name: 'Horarios y asistencia',
     eyebrow: 'Operación diaria',
-    headline: 'La operación del día, resuelta antes de que empiece.',
+    headline: 'Horarios y control de asistencia',
     tagline: 'Sesiones por grupo y asistencia que sí se consulta después.',
     summary:
       'Arma el horario semanal por grupo, aula y docente, y registra presente, tardanza o ausencia en la misma sesión. La asistencia queda conectada al expediente del alumno, no en un cuaderno aparte.',
@@ -83,7 +83,7 @@ export const modules: Module[] = [
     slug: 'contenido-y-tareas',
     name: 'Contenido y tareas',
     eyebrow: 'Aprendizaje',
-    headline: 'Material y entregas, en el mismo sitio donde está la clase.',
+    headline: 'Materiales y tareas por curso',
     tagline: 'Separatas, tareas y entregas sin enlaces sueltos.',
     summary:
       'Publica separatas, guías y grabaciones por curso, asigna tareas con fecha de entrega y revisa lo que llega. El alumno encuentra el material donde espera encontrarlo: en su curso.',
@@ -106,7 +106,7 @@ export const modules: Module[] = [
     slug: 'evaluaciones',
     name: 'Evaluaciones',
     eyebrow: 'Medición',
-    headline: 'Exámenes que se arman rápido y se corrigen solos.',
+    headline: 'Exámenes virtuales para academias',
     tagline: 'Fórmulas, imágenes e importación desde DOCX.',
     summary:
       'Crea exámenes con notación matemática, diagramas e imágenes, define duración e intentos, y publica cuando quieras. Si ya tienes un banco de preguntas en Word, se importa en lugar de volver a escribirlo.',
@@ -129,7 +129,7 @@ export const modules: Module[] = [
     slug: 'klassia-en-vivo',
     name: 'Klassia en vivo',
     eyebrow: 'Participación',
-    headline: 'El repaso que la clase sí quiere hacer.',
+    headline: 'Repasos en vivo con PIN',
     tagline: 'Sesiones con PIN, respuestas en vivo y tabla de posiciones.',
     summary:
       'Convierte un repaso en una sesión participativa: los alumnos entran con un PIN desde su celular, responden contra reloj y la clase ve los resultados al instante. Sirve para cerrar un tema sin que la energía se caiga.',
@@ -152,7 +152,7 @@ export const modules: Module[] = [
     slug: 'reportes',
     name: 'Reportes',
     eyebrow: 'Seguimiento',
-    headline: 'Saber cómo va el ciclo sin pedir un solo archivo.',
+    headline: 'Reportes de notas y asistencia',
     tagline: 'Notas, asistencia y entregas en una misma lectura.',
     summary:
       'Promedios por curso y por grupo, evolución a lo largo del ciclo, distribución de notas y alumnos que necesitan seguimiento. Coordinación deja de reconstruir la información para poder tomar decisiones.',

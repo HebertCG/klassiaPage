@@ -60,11 +60,18 @@ try {
       await page.keyboard.press('Escape');
       assert.equal(await dialog.isVisible(), false);
       assert.equal(await zoom.evaluate((button) => button === document.activeElement), true);
-      await page.getByRole('button', { name: /Ampliar captura: Vista móvil real/ }).click();
-      await dialog.getByRole('img').evaluate((img) => img.decode());
-      assert.equal(await dialog.getAttribute('data-portrait'), 'true');
-      assert.equal(await dialog.getByRole('img').evaluate((img) => img.getBoundingClientRect().width <= innerWidth), true);
-      await dialog.getByRole('button', { name: 'Cerrar captura ampliada' }).click();
+      const academyPage = await context.newPage();
+      try {
+        await academyPage.goto(`${baseURL}/para-academias/`);
+        await academyPage.getByRole('button', { name: /Ampliar captura: Vista móvil del panel del estudiante/ }).click();
+        const portraitDialog = academyPage.getByRole('dialog', { name: 'Vista ampliada del sistema' });
+        await portraitDialog.getByRole('img').evaluate((img) => img.decode());
+        assert.equal(await portraitDialog.getAttribute('data-portrait'), 'true');
+        assert.equal(await portraitDialog.getByRole('img').evaluate((img) => img.getBoundingClientRect().width <= innerWidth), true);
+        await portraitDialog.getByRole('button', { name: 'Cerrar captura ampliada' }).click();
+      } finally {
+        await academyPage.close();
+      }
     });
     await check(`Navigation and privacy settings (${width}px)`, async () => {
       await page.evaluate(() => window.scrollTo(0, 0));
