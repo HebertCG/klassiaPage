@@ -3,7 +3,7 @@ import { chromium } from 'playwright-core';
 
 // This is an offline design export. The generated JPEG is committed, so builds
 // and social crawlers do not need a browser or JavaScript to render the preview.
-const output = new URL('../public/brand/klassia-social-hero-v1.jpg', import.meta.url);
+const output = new URL('../public/brand/klassia-social-hero-v2.jpg', import.meta.url);
 const browser = await chromium.launch({
   channel: process.env.UI_AUDIT_BROWSER || 'msedge',
   headless: true

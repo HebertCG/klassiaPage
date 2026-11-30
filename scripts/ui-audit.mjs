@@ -145,7 +145,7 @@ try {
     const context = await browser.newContext({ javaScriptEnabled: false });
     const page = await context.newPage();
     await page.goto(baseURL);
-    for (const title of ['La academia completa, sin perder el pulso.', 'Menos fricción entre enseñar y evaluar.', 'Todo lo importante, sin tener que buscarlo.']) {
+    for (const title of ['Tu institución, en una sola vista.', 'Menos fricción entre enseñar y evaluar.', 'Todo lo importante, sin tener que buscarlo.']) {
       assert.equal(await page.getByRole('heading', { name: title, exact: true }).isVisible(), true);
     }
     await context.close();

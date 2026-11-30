@@ -33,7 +33,7 @@ try {
       assert.match(await card.locator('.plan-limits').innerText(), new RegExp(`Hasta ${students} alumnos activos`));
       assert.ok((await card.locator('.plan-limits').innerText()).includes(storage));
       assert.equal(await card.locator('.price-prefix').innerText(), 'IGV incluido');
-      assert.equal(await card.locator('.plan-subdomain').innerText(), 'Subdominio propio para tu academia');
+      assert.equal(await card.locator('.plan-subdomain').innerText(), 'Subdominio propio para tu institución');
       await card.locator('summary').press('Enter');
       assert.equal(await card.locator('.plan-details').getByText(feature, { exact: true }).isVisible(), true);
       await card.locator('summary').press('Space');

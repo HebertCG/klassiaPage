@@ -1,7 +1,7 @@
 {
   "name": "Klassia",
   "short_name": "Klassia",
-  "description": "Plataforma de gestión académica para academias preuniversitarias.",
+  "description": "Software de gestión educativa para colegios, academias y otras instituciones educativas.",
   "lang": "es-PE",
   "start_url": "/",
   "display": "standalone",

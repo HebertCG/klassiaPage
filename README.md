@@ -86,7 +86,7 @@ confirma que el dominio canónico coincida con el valor `site` de `astro.config.
 
 ### Imagen al compartir
 
-La tarjeta predeterminada de Open Graph y Twitter es `public/brand/klassia-social-hero-v1.jpg`
+La tarjeta predeterminada de Open Graph y Twitter es `public/brand/klassia-social-hero-v2.jpg`
 (1200 × 630 px, JPEG). Usa el logo, el titular y la ilustración del hero, con fondo sólido.
 El mismo recurso se declara como imagen principal en JSON-LD. Nosotros y Planes conservan
 sus imágenes propias, con dimensiones y tipo correctos.
@@ -123,7 +123,7 @@ vuelve a desplegar. El repositorio incluye el número público actual como valor
 que los builds locales y de producción sigan funcionando si la variable todavía no existe.
 
 ```text
-PUBLIC_WHATSAPP_URL=https://wa.me/51989453142?text=Hola%2C%20quiero%20solicitar%20una%20demostraci%C3%B3n%20de%20Klassia%20para%20mi%20academia.
+PUBLIC_WHATSAPP_URL=https://wa.me/51989453142?text=Hola%2C%20quiero%20solicitar%20una%20demostraci%C3%B3n%20de%20Klassia%20para%20mi%20instituci%C3%B3n.
 ```
 
 ## Comandos

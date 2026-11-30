@@ -12,7 +12,7 @@ const { detailed = false } = Astro.props;
     <p class="plan-description">{plan.description}</p>
     <p class="plan-price"><span class="price-prefix">IGV incluido</span><strong><small>S/</small>{plan.price}</strong><span>/ mes</span></p>
     <div class="plan-limits"><p>Hasta <b>{number(plan.students)}</b> alumnos activos</p><p><b>{storageLabel(plan.storageGB)}</b> de almacenamiento</p></div>
-    <p class="plan-subdomain">Subdominio propio para tu academia</p>
+    <p class="plan-subdomain">Subdominio propio para tu institución</p>
     <ul class="plan-highlights">{plan.highlights.map(text => <li>{text}</li>)}</ul>
     {plan.comingSoon ? <span class="plan-unavailable">Disponible próximamente</span> : <a class="plan-choose" href={detailed ? `#configura` : `/planes/?plan=${plan.id}#configura`} data-select-plan={detailed ? plan.id : undefined}>Elegir {plan.name}<span aria-hidden="true">↗</span></a>}
     {detailed && <details class="plan-details"><summary>{plan.comingSoon ? 'Conoce el próximo plan' : 'Todo lo que incluye'} <span aria-hidden="true">+</span></summary><div>{plan.inherits && <p class="plan-inherits">Incluye todas las funciones del Plan {plan.inherits}.</p>}<ul>{plan.features.map(text => <li>{text}</li>)}</ul>{plan.upcomingFeatures && <div class="plan-roadmap"><p>Se incorporarán cuando estén disponibles:</p><ul>{plan.upcomingFeatures.map(text => <li>{text}</li>)}</ul></div>}</div></details>}

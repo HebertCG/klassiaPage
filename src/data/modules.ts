@@ -37,7 +37,7 @@ export const modules: Module[] = [
     slug: 'gestion-academica',
     name: 'Gestión académica',
     eyebrow: 'Personas y grupos',
-    headline: 'Matrículas y grupos para academias',
+    headline: 'Matrículas y grupos',
     tagline: 'Alumnos, docentes y grupos sin archivos paralelos.',
     summary:
       'Matrículas, traslados, asignación de cursos e importación masiva de alumnos desde un mismo lugar. El estado de cada estudiante deja de vivir en un archivo que alguien tiene que actualizar a mano.',
@@ -51,7 +51,7 @@ export const modules: Module[] = [
     capabilities: [
       { title: 'Matrícula y traslados', text: 'Registra el ingreso de un alumno, muévelo de grupo a mitad de ciclo y conserva su historial académico completo.' },
       { title: 'Importación masiva', text: 'Carga el padrón de un ciclo entero desde un CSV en lugar de crear los alumnos uno por uno.' },
-      { title: 'Grupos y ciclos', text: 'Organiza por ciclo, grupo y universidad objetivo, que es como realmente trabaja una academia preuniversitaria.' },
+      { title: 'Grupos y ciclos', text: 'Organiza los cursos por ciclo y grupo. En academias preuniversitarias, también puedes agrupar por universidad objetivo.' },
       { title: 'Estados visibles', text: 'Activo, en seguimiento, en riesgo o trasladado. El estado se calcula con la asistencia y las notas que ya están en el sistema.' }
     ],
     replaces: ['Padrones en hojas de cálculo', 'Fichas de matrícula en papel', 'Listas duplicadas por docente']
@@ -106,7 +106,7 @@ export const modules: Module[] = [
     slug: 'evaluaciones',
     name: 'Evaluaciones',
     eyebrow: 'Medición',
-    headline: 'Exámenes virtuales para academias',
+    headline: 'Exámenes virtuales',
     tagline: 'Fórmulas, imágenes e importación desde DOCX.',
     summary:
       'Crea exámenes con notación matemática, diagramas e imágenes, define duración e intentos, y publica cuando quieras. Si ya tienes un banco de preguntas en Word, se importa en lugar de volver a escribirlo.',

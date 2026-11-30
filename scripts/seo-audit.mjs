@@ -55,7 +55,7 @@ for (const file of pages) {
   if (capture(html, /<meta name="twitter:image" content="([^"]+)"/i) !== socialImage) {
     fail(page, 'Twitter y Open Graph deben apuntar a la misma imagen');
   }
-  if (page === '/' && socialImage !== 'https://klassia.lat/brand/klassia-social-hero-v1.jpg') {
+  if (page === '/' && socialImage !== 'https://klassia.lat/brand/klassia-social-hero-v2.jpg') {
     fail(page, 'Inicio debe compartir la tarjeta del hero de Klassia');
   }
 
