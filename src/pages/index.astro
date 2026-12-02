@@ -63,7 +63,7 @@ const roles = [
   <section class="hero scene-hero" aria-labelledby="hero-title" data-hero-scene>
     <div class="hero-title-wrap">
       <h1 id="hero-title">Software de<br /><em>gestión educativa</em></h1>
-      <p class="hero-lead">Organiza matrículas, horarios, asistencia y evaluaciones en una sola plataforma para colegios, academias y otras instituciones educativas.</p>
+      <p class="hero-lead">Klassia reúne matrículas, horarios, asistencia y evaluaciones en una sola plataforma para colegios, academias y otras instituciones educativas del Perú.</p>
       <a class="button button-primary hero-cta" href={WHATSAPP_URL} target="_blank" rel="noreferrer">Solicitar demo por WhatsApp <span class="button-arrow" aria-hidden="true">↗</span></a>
     </div>
     <div class="hero-scene">
@@ -118,7 +118,16 @@ const roles = [
   </section>
 
   <section class="made-for-you">
-    <div class="container made-layout"><div><p class="eyebrow">POR QUÉ KLASSIA</p><h2>Cada institución<br />tiene su ritmo.<br /><em>Lo entendemos.</em></h2></div><div class="made-copy"><p>Un colegio puede organizar sus horarios y seguir la asistencia por grupo. Una academia puede preparar un ciclo y publicar sus evaluaciones. Si tu institución organiza cursos, puedes reunir materiales, tareas y resultados en el mismo lugar.</p><a class="text-link" href="/comparativa/">Comparar Klassia con Excel y otras opciones <Icon name="arrow" size={18} /></a></div></div>
+    <div class="container made-layout">
+      <div><h2>Cómo usa Klassia <em>cada institución</em></h2></div>
+      <div class="made-copy">
+        <ul class="institution-links">
+          <li><a href="/para-colegios/">Software para colegios</a><p>Organiza secciones, horarios y asistencia con accesos para cada rol.</p></li>
+          <li><a href="/para-academias/">Software para academias</a><p>Prepara matrículas, ciclos y evaluaciones por grupo.</p></li>
+          <li><a href="/plataforma/">Plataforma para centros de formación</a><p>Gestiona cursos, materiales y entregas en un espacio para tu institución.</p></li>
+        </ul>
+      </div>
+    </div>
     <div class="container fact-line"><article><b>6<span>↗</span></b><div><h3>Módulos conectados</h3><p>De la matrícula al reporte final, sin saltar entre herramientas.</p></div></article><article><b>3<span>✳</span></b><div><h3>Roles con vista propia</h3><p>Administración, docentes y estudiantes ven lo que les toca.</p></div></article><article><b>1<span>◎</span></b><div><h3>Espacio por institución</h3><p>Subdominio propio, identidad configurable y datos aislados.</p></div></article></div>
   </section>
 
@@ -127,6 +136,15 @@ const roles = [
   </section>
 
   <PricingPreview />
+
+  <section class="section-tight buying-guide" aria-labelledby="buying-guide-title">
+    <div class="container">
+      <h2 id="buying-guide-title">Qué revisar antes de elegir software educativo</h2>
+      <p>Compara el costo por alumno activo, el aula virtual, la cobranza y la facturación electrónica. Lleva una lista de pruebas a la demostración.</p>
+      <a class="text-link" href="/recursos/elegir-software-educativo-peru/">Leer la guía para instituciones del Perú <Icon name="arrow" size={18} /></a>
+      <a class="text-link" href="/blog/">Ver más guías y comparativas <Icon name="arrow" size={18} /></a>
+    </div>
+  </section>
 
   <section class="closing-scene" id="demo">
     <div class="container"><p class="eyebrow">EL SIGUIENTE PASO ES CONVERSAR</p><h2>Tu próximo periodo.<br /><em>Más conectado.</em><span aria-hidden="true">↗</span></h2><div class="closing-bottom"><p>Cuéntanos cómo trabaja tu institución. En la demostración verás los módulos que tu equipo puede usar para organizar sus cursos y grupos.</p><a class="button button-primary" href={WHATSAPP_URL} target="_blank" rel="noreferrer">Solicitar una demostración <span class="button-arrow">↗</span></a></div></div>
@@ -137,4 +155,12 @@ const roles = [
   .home-promotion { position: relative; --wave-color: #f8f8ef; background: var(--wave-color); padding-top: clamp(35px, 5vw, 65px); }
   .home-promotion :global(.pricing-promo) { margin-bottom: 0; }
   .home-promotion + :global(.product-tour .tour-heading) { padding-top: clamp(55px, 6vw, 85px); }
+  .institution-links { display: grid; gap: 1.25rem; list-style: none; }
+  .institution-links a { display: inline-flex; align-items: center; min-block-size: 44px; font-weight: 750; color: var(--white); text-decoration: underline; text-underline-offset: 0.2em; }
+  .institution-links a:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+  .institution-links p { margin: 0; max-inline-size: 65ch; }
+  .buying-guide { background: var(--page); }
+  .buying-guide h2 { max-inline-size: 24ch; text-wrap: balance; }
+  .buying-guide p { max-inline-size: 68ch; margin-block: 0.75rem; }
+  .buying-guide .text-link { min-block-size: 44px; text-decoration: underline; text-underline-offset: 0.2em; margin-inline-end: 1.5rem; }
 </style>

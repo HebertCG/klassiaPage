@@ -1,0 +1,122 @@
+---
+import MarketingLayout from '../../layouts/MarketingLayout.astro';
+import Icon from '../../components/Icon.astro';
+import { WHATSAPP_URL } from '../../config/contact';
+import { plans } from '../../data/plans';
+
+const headline = 'Cómo elegir un software educativo en Perú';
+const availablePlans = plans.filter((plan) => !plan.comingSoon);
+const soles = new Intl.NumberFormat('es-PE', {
+  style: 'currency',
+  currency: 'PEN',
+  maximumFractionDigits: 0
+});
+---
+
+<MarketingLayout
+  title={`${headline} | Guía de Klassia`}
+  description="Guía para comparar software para colegios y academias en Perú. Evalúa el precio por alumnos activos, el aula virtual, los cobros, SUNAT y la migración."
+  path="/recursos/elegir-software-educativo-peru/"
+  articleHeadline={headline}
+>
+  <article class="container buying-article" aria-labelledby="guide-title">
+    <header class="guide-header">
+      <h1 id="guide-title">{headline}</h1>
+      <p class="lead">Para elegir software para tu colegio, academia o centro de formación, prueba tu operación completa con un solo grupo. Incluye una matrícula, una clase, una entrega y, si lo necesitas, un pago y un comprobante.</p>
+      <p class="byline">Por <a href="/nosotros/">Klassia</a></p>
+    </header>
+
+    <section aria-labelledby="guide-criteria">
+      <h2 id="guide-criteria">Cinco pruebas para pedir en la demostración</h2>
+      <ol class="guide-checklist">
+        <li>
+          <h3>Matricula a un alumno en un grupo</h3>
+          <p>Revisa si puedes importar tu padrón, detectar registros repetidos y cambiar a un alumno de grupo. Para un colegio, prueba con una sección. Para una academia, usa un ciclo y dos turnos.</p>
+        </li>
+        <li>
+          <h3>Abre el aula virtual desde un celular</h3>
+          <p>Entra como alumno, abre un material, entrega una tarea y consulta la nota. Si dictas por videollamada, pregunta cómo se comparte el enlace y qué puede hacer el alumno cuando solo tiene ratos de conexión.</p>
+        </li>
+        <li>
+          <h3>Registra un pago y revisa su estado</h3>
+          <p>Si cobras por Yape, Plin o transferencia, pide que te muestren el flujo completo. Confirma si el equipo registra y concilia los pagos manualmente o si el proveedor ofrece una integración para tu método de cobro.</p>
+        </li>
+        <li>
+          <h3>Verifica el proceso de una boleta o factura electrónica</h3>
+          <p>Si necesitas emitir comprobantes, pide que te expliquen quién emite, cómo se consulta el estado en SUNAT y qué sucede si superas el límite mensual. Incluye en el cálculo las comisiones por transacción y los cargos por comprobantes adicionales.</p>
+        </li>
+        <li>
+          <h3>Revisa quién accede a los datos y cómo exportarlos</h3>
+          <p>Prueba con las cuentas de coordinación, docente y alumno. Pide un archivo de exportación de ejemplo y confirma qué datos recibirías si cambias de sistema.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="guide-kl">
+      <h2 id="guide-kl">Qué incluye Klassia</h2>
+      <p>El Plan Inicial incluye gestión de matrículas, horarios, asistencia, notas, aula virtual, registro manual de pagos y un subdominio para tu institución. Los exámenes virtuales, la importación masiva por CSV y la exportación se incluyen desde Básico.</p>
+      <p>Los cobros automáticos con Mercado Pago y la facturación electrónica son servicios Plus que se suman al plan. Consulta las condiciones de activación, comisiones y límites antes de contratarlos.</p>
+      <h3>Planes disponibles por alumnos activos</h3>
+      <dl class="guide-plans">
+        {availablePlans.map((plan) => (
+          <div>
+            <dt>Plan {plan.name}</dt>
+            <dd>Hasta {plan.students} alumnos activos · {soles.format(plan.price)} al mes</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="guide-note">Precios de lista en soles con IGV incluido. Consulta la página de planes para ver promociones y complementos vigentes.</p>
+      <a class="text-link" href="/planes/">Ver precios y condiciones de los planes <Icon name="arrow" size={16} /></a>
+    </section>
+
+    <section class="guide-next" aria-labelledby="guide-demo">
+      <h2 id="guide-demo">Lleva tu flujo a la demo</h2>
+      <p>Comparte el tipo de institución, el número de alumnos activos y el proceso que necesitas ver primero. Podemos usar datos de ejemplo para mostrarte cómo funciona.</p>
+      <div class="guide-actions">
+        <a class="button button-primary" href={WHATSAPP_URL} target="_blank" rel="noreferrer">Solicitar demo por WhatsApp</a>
+        <a class="text-link" href="/comparativa/">Comparar Klassia con otras herramientas <Icon name="arrow" size={16} /></a>
+      </div>
+    </section>
+  </article>
+</MarketingLayout>
+
+<style>
+  .buying-article {
+    max-inline-size: 76ch;
+    padding-block: clamp(3rem, 2rem + 5vw, 7rem);
+    overflow-wrap: break-word;
+  }
+  .guide-header h1, .buying-article h2 { text-wrap: balance; }
+  .guide-header .lead { margin-block-start: 1rem; }
+  .byline, .guide-note { color: var(--muted); }
+  .byline a { text-decoration: underline; text-underline-offset: 0.2em; }
+  .buying-article section { margin-block-start: clamp(2.75rem, 2rem + 2vw, 4.5rem); }
+  .buying-article section > p, .byline { margin-block: 0.75rem 1rem; }
+  .guide-checklist {
+    display: grid;
+    gap: var(--space-gap);
+    margin-block-start: 1.25rem;
+    padding-inline-start: 1.8rem;
+  }
+  .guide-checklist li { padding-inline-start: 0.4rem; }
+  .guide-checklist li::marker { color: var(--blue-text); font-weight: 800; }
+  .guide-checklist p { margin-block-start: 0.45rem; }
+  .guide-plans { margin-block: 0.75rem; font-variant-numeric: tabular-nums; }
+  .guide-plans > div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.3rem 1rem;
+    padding-block: 0.8rem;
+    border-block-end: 1px solid var(--line);
+  }
+  .guide-plans dt { font-weight: 750; }
+  .guide-plans dd { margin: 0; }
+  .guide-next {
+    background: var(--page);
+    border-radius: var(--radius);
+    padding: clamp(1.25rem, 1rem + 2vw, 2.25rem);
+  }
+  .guide-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem 1.25rem; }
+  .text-link { min-block-size: 44px; text-decoration: underline; text-underline-offset: 0.2em; }
+</style>

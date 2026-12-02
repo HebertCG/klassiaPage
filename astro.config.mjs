@@ -1,23 +1,14 @@
 import { defineConfig } from 'astro/config';
-import sitemap from '@astrojs/sitemap';
+import cloudflare from '@astrojs/cloudflare';
 
 export default defineConfig({
   site: 'https://klassia.lat',
   output: 'static',
+  adapter: cloudflare({ imageService: 'passthrough' }),
+  session: false,
   trailingSlash: 'always',
   compressHTML: true,
   devToolbar: { enabled: false },
-  integrations: [
-    sitemap({
-      filter: (page) => !page.endsWith('/404/') && !page.endsWith('/404.html'),
-      namespaces: {
-        news: false,
-        video: false,
-        image: false,
-        xhtml: false
-      }
-    })
-  ],
   build: {
     inlineStylesheets: 'auto'
   },

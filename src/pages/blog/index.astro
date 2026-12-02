@@ -1,0 +1,44 @@
+---
+import MarketingLayout from '../../layouts/MarketingLayout.astro';
+import { blogPath, publishedArticles } from '../../data/blog';
+import '../../styles/blog.css';
+
+export const prerender = false;
+const articles = publishedArticles(Astro.locals.publicationTime);
+const date = new Intl.DateTimeFormat('es-PE', { dateStyle: 'long', timeZone: 'America/Lima' });
+---
+
+<MarketingLayout
+  title="Blog de gestión educativa en Perú | Klassia"
+  description="Guías y comparativas para colegios, academias y centros de formación en Perú. Evalúa software educativo, aula virtual, asistencia y cobros."
+  path="/blog/"
+  active="blog"
+>
+  <div class="container blog-content">
+    <h1>Blog de gestión educativa</h1>
+    <p class="lead">Guías y comparativas para organizar clases, elegir herramientas y gestionar cobros en colegios, academias y centros de formación del Perú.</p>
+
+    <section aria-labelledby="blog-guide-title">
+      <h2 id="blog-guide-title">Cómo elegir software educativo</h2>
+      <p>Prepara cinco pruebas para la demostración, con criterios de precio, aula virtual, cobros y facturación.</p>
+      <a class="text-link" href="/recursos/elegir-software-educativo-peru/">Leer la guía para elegir software educativo</a>
+    </section>
+
+    {articles.length > 0 && (
+      <section aria-labelledby="blog-recent-title">
+        <h2 id="blog-recent-title">Artículos recientes</h2>
+        <ul class="blog-list">
+          {articles.map((article) => (
+            <li>
+              <article>
+                <h3><a class="text-link" href={blogPath(article.slug)}>{article.title}</a></h3>
+                <p class="blog-date"><time datetime={article.publishedAt}>{date.format(new Date(article.publishedAt))}</time></p>
+                <p>{article.description}</p>
+              </article>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </div>
+</MarketingLayout>

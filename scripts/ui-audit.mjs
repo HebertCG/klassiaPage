@@ -6,9 +6,10 @@ const baseURL = process.env.UI_AUDIT_URL || 'http://127.0.0.1:4322';
 const failures = [];
 const results = [];
 await mkdir('screenshots', { recursive: true });
-const files = await readdir('dist', { recursive: true });
+const files = await readdir('dist/client', { recursive: true });
 const routes = files.filter((file) => /(^|[/\\])index.html$/.test(file)).map((file) => '/' + file.replaceAll('\\', '/').replace(/index.html$/, ''));
-assert.equal(routes.length, 17, 'Build must be complete before the UI audit starts');
+assert.ok(routes.includes('/') && routes.includes('/para-colegios/'), 'Build must be complete before the UI audit starts');
+routes.push('/blog/');
 const browser = await chromium.launch({ channel: process.env.UI_AUDIT_BROWSER || 'msedge', headless: true });
 
 class LandingPage {

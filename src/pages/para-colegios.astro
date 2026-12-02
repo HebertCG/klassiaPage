@@ -1,0 +1,104 @@
+---
+import MarketingLayout from '../layouts/MarketingLayout.astro';
+import Icon from '../components/Icon.astro';
+import Shot from '../components/Shot.astro';
+import { WHATSAPP_URL } from '../config/contact';
+---
+
+<MarketingLayout
+  title="Software de gestión escolar para colegios en Perú | Klassia"
+  description="Organiza matrículas, horarios, asistencia y notas por sección con Klassia. Conoce el aula virtual y los accesos de coordinación, docentes y alumnos."
+  path="/para-colegios/"
+>
+  <section class="academy-hero" aria-labelledby="school-title">
+    <div class="container illustrated-layout">
+      <div class="sub-hero-copy">
+        <h1 id="school-title">Software de <em>gestión escolar</em> para colegios en Perú</h1>
+        <p class="lead">Organiza el padrón, el horario y la asistencia por sección. Cada docente accede a sus grupos y los estudiantes consultan sus clases, tareas y notas desde su celular.</p>
+        <a class="button button-lime" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
+          Solicitar demo por WhatsApp
+        </a>
+      </div>
+      <Shot
+        shot="panel-docente"
+        alt="Panel docente de Klassia con sus cursos, siguiente clase y pendientes de la semana"
+        width={2960}
+        height={1408}
+        sizes="(max-width: 860px) 90vw, 600px"
+        caption="Vista de demostración del panel docente"
+        chrome={false}
+        eager
+      />
+    </div>
+  </section>
+
+  <section class="section school-flow" aria-labelledby="school-flow-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="school-flow-title">De la matrícula al reporte por sección</h2>
+        <p>Prueba el recorrido con una sección de ejemplo antes de extenderlo a todo el colegio.</p>
+      </div>
+      <ol class="school-steps">
+        <li>
+          <h3>Organiza el padrón y los grupos</h3>
+          <p>Configura el periodo, los cursos y las secciones como grupos. Desde el Plan Básico puedes importar alumnos por CSV.</p>
+          <a class="text-link" href="/plataforma/gestion-academica/">Ver matrículas y grupos <Icon name="arrow" size={16} /></a>
+        </li>
+        <li>
+          <h3>Publica horarios y registra asistencia</h3>
+          <p>Asigna cursos y horarios a cada grupo. Durante la clase, el docente registra la asistencia y coordinación puede revisar el historial.</p>
+          <a class="text-link" href="/plataforma/horarios-y-asistencia/">Ver horarios y asistencia <Icon name="arrow" size={16} /></a>
+        </li>
+        <li>
+          <h3>Publica tareas y revisa el avance</h3>
+          <p>Los alumnos consultan materiales, entregas y notas en su cuenta. Coordinación puede revisar asistencia y resultados por grupo.</p>
+          <a class="text-link" href="/plataforma/reportes/">Ver reportes académicos <Icon name="arrow" size={16} /></a>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section-tight" aria-labelledby="school-virtual-title">
+    <div class="container school-reading">
+      <h2 id="school-virtual-title">Cómo continuar si se suspenden las clases presenciales</h2>
+      <p>Cuando una lluvia o un cierre impide llegar al colegio, publica en el aula virtual el material de la clase y una tarea con plazo. Los alumnos pueden consultar ambos desde su celular en cuanto tengan conexión.</p>
+      <p>Para una sesión por videollamada, comparte la hora y el enlace de tu herramienta de reuniones por el canal acordado con las familias. Deja también una actividad que pueda resolverse más tarde si alguien se queda sin conexión.</p>
+      <a class="text-link" href="/plataforma/contenido-y-tareas/">Ver el aula virtual de Klassia <Icon name="arrow" size={16} /></a>
+    </div>
+  </section>
+
+  <section class="section-tight school-flow" aria-labelledby="school-demo-title">
+    <div class="container school-reading">
+      <h2 id="school-demo-title">Prueba el flujo de tu colegio en una demo</h2>
+      <p>Cuéntanos cuántas secciones y alumnos activos tienes. En la demo puedes ver cómo se organiza un grupo y qué ve cada rol.</p>
+      <div class="school-actions">
+        <a class="button button-primary" href={WHATSAPP_URL} target="_blank" rel="noreferrer">Solicitar demo por WhatsApp</a>
+        <a class="text-link" href="/planes/">Consultar planes y precios <Icon name="arrow" size={16} /></a>
+      </div>
+    </div>
+  </section>
+</MarketingLayout>
+
+<style>
+  .illustrated-layout > .sub-hero-copy,
+  .illustrated-layout > :global(.shot) { min-inline-size: 0; }
+  .academy-hero h1, .school-flow h2, .school-reading h2 { overflow-wrap: anywhere; }
+  .sub-hero-copy .button { margin-block-start: 1.5rem; }
+  .school-flow { background: var(--page); }
+  .school-flow .section-head { grid-template-columns: minmax(0, 1fr); }
+  .school-steps {
+    display: grid;
+    gap: var(--space-gap);
+    max-inline-size: 72ch;
+    margin-block-start: var(--space-gap);
+    padding-inline-start: 1.8rem;
+  }
+  .school-steps li { padding-inline-start: 0.4rem; }
+  .school-steps li::marker { color: var(--blue-text); font-weight: 800; }
+  .school-steps li p,
+  .school-reading p { margin-block: 0.55rem 0.8rem; }
+  .school-reading > :is(h2, p) { max-inline-size: 68ch; }
+  .school-reading h2 { text-wrap: balance; }
+  .school-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; }
+  .text-link { min-block-size: 44px; text-decoration: underline; text-underline-offset: 0.2em; }
+</style>

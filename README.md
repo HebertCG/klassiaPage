@@ -1,6 +1,6 @@
 # Klassia Landing
 
-Sitio público de Klassia construido con Astro y preparado como despliegue estático mediante Cloudflare Workers Static Assets.
+Sitio público de Klassia construido con Astro y desplegado en Cloudflare Workers. La landing y las páginas comerciales se prerenderizan. El blog y los sitemaps se renderizan en el servidor.
 
 ## Desarrollo
 
@@ -18,7 +18,7 @@ npm run build
 npm run preview
 ```
 
-El build genera 18 páginas estáticas dentro de `dist/`, incluida la página 404.
+El build entrega los archivos estáticos en `dist/client/` y el Worker en `dist/server/`.
 
 ### Planes y almacenamiento
 
@@ -72,12 +72,12 @@ Al conectar este repositorio a **Workers & Pages → Workers Builds**, utiliza:
 - Rama de producción: `main`
 - Comando de build: `npm run build`
 - Comando de despliegue: `npm run deploy`
-- Directorio de salida: `dist`
+- Directorios de salida: `dist/client` y `dist/server`
 - Directorio raíz: `/`
 - Versión de Node: se toma de `.node-version`
 
-`wrangler.jsonc` apunta los recursos estáticos de Workers al directorio `dist`. El directorio `public/` incluye
-los encabezados de seguridad y caché que Cloudflare copiará al despliegue.
+El adaptador genera la configuración que Wrangler usa para desplegar el servidor y los archivos estáticos.
+`public/_headers` rige los recursos estáticos. El middleware aplica la caché y los encabezados a las respuestas del blog y los sitemaps.
 
 Después del primer despliegue, agrega `klassia.lat` como dominio personalizado en Cloudflare Workers y
 confirma que el dominio canónico coincida con el valor `site` de `astro.config.mjs`.
@@ -108,12 +108,52 @@ Cuando `https://klassia.lat/` ya muestre esta landing en producción:
 
 1. Crea una propiedad de tipo **Dominio** para `klassia.lat` en Google Search Console.
 2. Copia el registro TXT de verificación y agrégalo en el DNS de Cloudflare.
-3. Envía `https://klassia.lat/sitemap-index.xml` desde la sección **Sitemaps**.
-4. Inspecciona `https://klassia.lat/` y solicita su indexación.
+3. Comprueba que `https://klassia.lat/sitemap-index.xml` ya figure en **Sitemaps**. Envíalo si falta.
+4. Inspecciona la portada, `/para-academias/`, `/para-colegios/` y
+   `/recursos/elegir-software-educativo-peru/`. Solicita la indexación de las páginas nuevas o modificadas.
 
-El sitemap se genera automáticamente durante cada build. Para usar alternativamente la verificación
-por etiqueta HTML, define `PUBLIC_GOOGLE_SITE_VERIFICATION` como variable de build en Cloudflare con
+Para verificar por etiqueta HTML, define `PUBLIC_GOOGLE_SITE_VERIFICATION` como variable de build con
 el valor entregado por Search Console y vuelve a desplegar.
+
+### Sitemap y calendario editorial
+
+`/sitemap-index.xml` lista los XML de páginas, plataforma y blog. Cada archivo del blog admite
+hasta 25 URLs. Actualiza `lastmod` en `src/data/sitemaps.ts` cuando cambie de forma sustancial el
+contenido de una página. Las entradas del blog toman su fecha del calendario editorial.
+
+Programa los artículos en `src/data/blog.ts` con fecha y hora de Perú (`-05:00`). El índice del
+blog y el sitemap incluyen los artículos desde esa hora. Una solicitud anterior devuelve 404 sin
+caché. El lanzamiento tiene dos tandas a las **9 a. m. de Perú** los días 2 y 3 de diciembre de 2026.
+Despliega el Worker antes de la primera tanda para que las publicaciones respeten el calendario.
+
+La caché de borde dura hasta siete días. Antes de una tanda, expira al llegar la hora de
+publicación. La versión del Worker y la tanda vigente identifican la respuesta en caché.
+En la vista previa local, usa `SEO_AUDIT_URL=http://127.0.0.1:4322` al ejecutar
+`node scripts/seo-audit.mjs` para añadir comprobaciones HTTP.
+
+### Visibilidad orgánica en buscadores y respuestas con IA
+
+1. **Publicación.** Comprueba el HTML y sitemap del dominio canónico. En Cloudflare, revisa
+   AI Crawl Control y las reglas de seguridad para comprobar el acceso de Googlebot,
+   Bingbot y OAI-SearchBot. En Search Console revisa el ajuste **IA generativa de Búsqueda**
+   si aparece en la propiedad. Registra la línea base antes de comparar periodos.
+2. **Primeras dos semanas.** En Search Console, revisa indexación, impresiones y clics por
+   consulta y por página. En **Rendimiento → IA generativa**, consulta las impresiones disponibles.
+   En [Bing Webmaster Tools](https://www.bing.com/webmasters/), verifica el dominio, envía el mismo
+   sitemap y revisa el informe **AI Performance** cuando tenga datos.
+3. **Durante el primer mes.** Prueba búsquedas como «software para academias en Perú»,
+   «software de gestión escolar para colegios en Perú» y «software educativo con aula virtual
+   y facturación en Perú». Guarda fecha, consulta, motor y URL citada al repetir la prueba.
+   Pide a instituciones usuarias que enlacen su caso de uso si pueden publicarlo con autorización.
+   Publica casos con pantallas y resultados verificables.
+4. **Cada 28 días.** Compara impresiones, clics orgánicos, sesiones de referencia y demos recibidas.
+   Consulta la fuente `chatgpt.com` cuando figure en tu analítica. Registra por separado los chats
+   y las demostraciones confirmadas que recibas por WhatsApp. Un clic al botón solo mide la salida al chat.
+
+Referencias: [Google Search y funciones generativas](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide),
+[rastreadores de OpenAI](https://developers.openai.com/api/docs/bots),
+[controles de Cloudflare](https://developers.cloudflare.com/ai-crawl-control/configuration/ai-crawl-control-with-waf/)
+y [AI Performance de Bing](https://www.bing.com/webmasters/help/ai-performance-9f8e7d6c).
 
 ## Contacto por WhatsApp
 
@@ -132,9 +172,9 @@ PUBLIC_WHATSAPP_URL=https://wa.me/51989453142?text=Hola%2C%20quiero%20solicitar%
 | --- | --- |
 | `npm run dev` | Servidor local de desarrollo |
 | `npm run check` | Validación de Astro y TypeScript |
-| `npm run build` | Validación y build estático de producción |
-| `npm run deploy` | Despliegue del directorio `dist` mediante Workers Static Assets |
-| `npm run audit:seo` | Build y auditoría técnica de indexabilidad, metadatos, sitemap y enlaces |
+| `npm run build` | Validación y compilación de páginas estáticas, blog y endpoints |
+| `npm run deploy` | Despliegue de la compilación en Cloudflare Workers |
+| `npm run audit:seo` | Build y auditoría de metadatos, sitemap, calendario, caché y enlaces |
 | `npm run audit:ui` | Pruebas de interfaz contra la vista previa local en el puerto 4322 |
 | `npm run audit:pricing` | Pruebas de planes y almacenamiento contra el servidor local en el puerto 4321 |
 | `npm run preview` | Vista previa del directorio generado |

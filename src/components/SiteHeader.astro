@@ -4,7 +4,7 @@ import { WHATSAPP_URL } from '../config/contact';
 import Icon from './Icon.astro';
 
 interface Props {
-  active?: 'platform' | 'academies' | 'about' | 'comparison' | 'security' | 'pricing';
+  active?: 'platform' | 'academies' | 'about' | 'comparison' | 'security' | 'pricing' | 'blog';
 }
 
 const { active } = Astro.props;
@@ -84,6 +84,7 @@ const { active } = Astro.props;
       >
 
       <a class:list={['nav-link', active === 'pricing' && 'current']} aria-current={active === 'pricing' ? 'page' : undefined} href="/planes/">Planes</a>
+      <a class:list={['nav-link', active === 'blog' && 'current']} aria-current={active === 'blog' ? 'page' : undefined} href="/blog/">Blog</a>
 
       <a class="button button-small" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
         Solicitar demo
