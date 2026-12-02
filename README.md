@@ -128,6 +128,7 @@ Despliega el Worker antes de la primera tanda para que las publicaciones respete
 
 La caché de borde dura hasta siete días. Antes de una tanda, expira al llegar la hora de
 publicación. La versión del Worker y la tanda vigente identifican la respuesta en caché.
+Los navegadores vuelven a consultar el servidor para ver el índice y las entradas vigentes.
 En la vista previa local, usa `SEO_AUDIT_URL=http://127.0.0.1:4322` al ejecutar
 `node scripts/seo-audit.mjs` para añadir comprobaciones HTTP.
 

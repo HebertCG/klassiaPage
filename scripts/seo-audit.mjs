@@ -181,7 +181,7 @@ if (process.env.SEO_AUDIT_URL) {
     const pathname = sitemapPath(name);
     const response = await fetch(new URL(pathname, origin));
     if (!response.ok || !response.headers.get('content-type')?.startsWith('application/xml') ||
-      !/s-maxage=\d+/.test(response.headers.get('cache-control') ?? '') ||
+      response.headers.get('cache-control') !== 'no-store' ||
       await response.text() !== sitemapXml(name, now)) {
       fail(pathname, 'el sitemap servido, su tipo o su caché no son correctos');
     }
@@ -191,7 +191,8 @@ if (process.env.SEO_AUDIT_URL) {
   const listing = await fetch(new URL('/blog/', origin));
   const listingHtml = await listing.text();
   const published = new Set(publishedArticles(now).map(({ slug }) => slug));
-  if (!listing.ok || !listingHtml.includes('<h1>Blog de gestión educativa</h1>')) fail('/blog/', 'HTML del blog incorrecto');
+  if (!listing.ok || listing.headers.get('cache-control') !== 'no-store' ||
+    !listingHtml.includes('<h1>Blog de gestión educativa</h1>')) fail('/blog/', 'HTML o caché del blog incorrectos');
   for (const { slug, title } of blogArticles) {
     const pathname = blogPath(slug);
     const response = await fetch(new URL(pathname, origin));

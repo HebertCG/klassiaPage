@@ -24,13 +24,18 @@ export const onRequest = defineMiddleware(async (context, next) => {
     key.searchParams.set('articles', String(publishedArticles(now).length));
     cacheKey = key.href;
     const cached = await edgeCache.match(cacheKey).catch(() => undefined);
-    if (cached) return cached;
+    if (cached) {
+      const response = new Response(cached.body, cached);
+      response.headers.set('Cache-Control', 'no-store');
+      response.headers.set('Cache-Status', 'Klassia; hit');
+      return response;
+    }
   }
 
   const response = await next();
   const ttl = publicationCacheSeconds(now);
   const cacheable = response.status === 200 && ttl > 0 && canShare && !response.headers.has('Set-Cookie');
-  response.headers.set('Cache-Control', cacheable ? `public, max-age=0, s-maxage=${ttl}, must-revalidate` : 'no-store');
+  response.headers.set('Cache-Control', 'no-store');
   response.headers.set('X-Content-Type-Options', 'nosniff');
   response.headers.set('X-Frame-Options', 'DENY');
   response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
@@ -40,7 +45,10 @@ export const onRequest = defineMiddleware(async (context, next) => {
     response.headers.set('X-Robots-Tag', 'noindex, nofollow');
   }
   if (edgeCache && cacheKey && cacheable) {
-    locals.cfContext.waitUntil(edgeCache.put(cacheKey, response.clone()).catch(() => undefined));
+    // Use a separate entry so the zone's browser TTL cannot delay a scheduled release.
+    const entry = response.clone();
+    entry.headers.set('Cache-Control', `public, max-age=${ttl}`);
+    locals.cfContext.waitUntil(edgeCache.put(cacheKey, entry).catch(() => undefined));
   }
   return response;
 });
