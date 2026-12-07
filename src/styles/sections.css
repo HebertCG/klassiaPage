@@ -37,6 +37,7 @@
 /* ---------- product screenshot ---------- */
 .shot {
   margin: 0;
+  min-width: 0;
   border-radius: var(--radius);
   background: #fff;
   box-shadow: var(--shadow-shot);
@@ -45,6 +46,10 @@
 
 .shot-chrome {
   border: 1px solid var(--line);
+}
+
+.shot > img {
+  width: 100%;
 }
 
 .shot-phone {
@@ -95,7 +100,6 @@
 
 .shot-phone img,
 .shot-phone .shot-video {
-  width: 100%;
   border-radius: 38px;
   background: #f5f8ff;
 }

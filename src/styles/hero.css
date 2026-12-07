@@ -1,5 +1,5 @@
 /* The opening scene is a single illustration-led composition, not a card layout. */
-.hero { background: #f8f8ef; position: relative; isolation: isolate; overflow: clip; padding-top: 70px; padding-bottom: 40px; }
+.hero { background: #f8f8ef; position: relative; isolation: isolate; overflow: hidden; overflow: clip; padding-top: 70px; padding-bottom: 40px; }
 .hero-title-wrap { position: relative; z-index: 3; text-align: center; display: grid; justify-items: center; gap: 23px; width: min(1040px, calc(100% - 40px)); margin: 0 auto; }
 .hero-title-wrap .eyebrow { display: flex; align-items: center; gap: 9px; }
 .status-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
@@ -8,14 +8,11 @@
 .hero-lead { color: #445d62; font-size: 1rem; max-width: 530px; line-height: 1.7; }
 .hero-cta { margin-top: 2px; }
 .hero-scene { position: relative; margin-top: 12px; padding: 20px 0 75px; }
-.hero-planet { position: absolute; width: 135%; height: 150%; left: -17.5%; top: 31%; background: #78d8f7; border-radius: 50% 50% 0 0; transform: translateY(var(--hero-shift, 0px)); }
+.hero-planet { position: absolute; width: 135%; height: 150%; left: -17.5%; top: 31%; background: #78d8f7; border-radius: 50% 50% 0 0; pointer-events: none; transform: translateY(var(--hero-shift, 0px)); }
 .hero-illustration { position: relative; display: block; width: min(860px, 72vw); height: auto; margin-inline: auto; transform: translateY(var(--art-shift, 0px)) rotate(var(--art-turn, 0deg)); transform-origin: 50% 85%; z-index: 2; }
 .orbit-word { position: absolute; z-index: 1; font-size: clamp(3rem, 7vw, 8rem); font-weight: 800; color: #188cb322; letter-spacing: -.07em; }
 .orbit-word-left { left: -4%; top: 50%; transform: rotate(-38deg); }
 .orbit-word-right { right: -8%; top: 53%; transform: rotate(38deg); }
-.hero-note { position: absolute; z-index: 3; left: 6%; top: 32%; transform: rotate(-8deg); display: flex; align-items: center; gap: 15px; font-size: .83rem; }
-.hand-arrow { font-size: 65px; font-weight: 300; transform: rotate(25deg); }
-.hero-note p { line-height: 1.5; }
 .round-scroll { position: absolute; z-index: 3; width: 96px; height: 96px; border: 1px solid #1b424a60; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; right: 6%; bottom: 35px; background: #d9fa68; transform: rotate(9deg); transition: transform .35s var(--ease), background .35s; }
 .round-scroll:hover { transform: rotate(0deg); background: #fffef4; }
 .round-scroll span:first-child { font-size: .56rem; letter-spacing: .13em; font-weight: 800; }
@@ -34,11 +31,9 @@
  .hero { padding-top: 60px; }
  .hero h1 { font-size: clamp(3.5rem, 9.6vw, 6.5rem); }
  .hero-lead { font-size: .9rem; max-width: 450px; }
- .hero-scene { padding: 55px 0 80px; margin-top: 15px; }
+ .hero-scene { padding: 30px 0 80px; margin-top: 15px; }
  .hero-illustration { width: 90%; }
  .hero-planet { width: 180%; left: -40%; top: 24%; }
- .hero-note { font-size: .7rem; left: 5%; top: 7%; }
- .hand-arrow { font-size: 45px; }
  .orbit-word { display: none; }
  .round-scroll { width: 72px; height: 72px; right: 5%; bottom: 20px; }
  .hero-side-note { font-size: .5rem; bottom: 20px; }
@@ -47,9 +42,8 @@
  .hero-title-wrap { gap: 20px; }
  .hero h1 { font-size: clamp(2.9rem, 12vw, 4rem); }
  .hero-title-wrap .eyebrow { font-size: .53rem; letter-spacing: .08em; }
- .hero-scene { padding: 70px 0 70px; margin-top: 8px; }
+ .hero-scene { padding: 26px 0 70px; margin-top: 8px; }
  .hero-illustration { width: 94%; }
- .hero-note { top: 2%; left: 7%; }
  .hero-planet { top: 27%; }
  .hero-side-note { display: none; }
  .round-scroll { width: 60px; height: 60px; bottom: 13px; right: 5%; }

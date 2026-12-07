@@ -4,7 +4,6 @@ import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import CookieConsent from '../components/CookieConsent.astro';
 import ScrollMotion from '../components/ScrollMotion.astro';
-import WhatsAppFloat from '../components/WhatsAppFloat.astro';
 import ScreenshotViewer from '../components/ScreenshotViewer.astro';
 import { FACEBOOK_URL, INSTAGRAM_URL } from '../config/contact';
 
@@ -185,7 +184,6 @@ const schema = {
     <SiteHeader active={active} />
     <main id="contenido"><slot /></main>
     <SiteFooter />
-    <WhatsAppFloat />
     <CookieConsent />
     <ScreenshotViewer />
   </body>

@@ -103,13 +103,12 @@ const mobileRoles = [
       <span class="orbit-word orbit-word-right" aria-hidden="true">CONECTAR</span>
       <img class="hero-illustration" src="/brand/klassia-learning-scene.webp" alt="Ilustración de estudiantes y docente aprendiendo y colaborando alrededor de una laptop" width="1536" height="1024" fetchpriority="high" />
       
-      <div class="hero-note"><span class="hand-arrow" aria-hidden="true">↗</span><p>Menos tareas sueltas.<br /><b>Más equipo.</b></p></div>
       <a class="round-scroll" href="#experiencias" aria-label="Explorar las vistas de Klassia"><span>EXPLORA</span><span aria-hidden="true">↓</span></a>
       <span class="hero-side-note">PARA COLEGIOS<br />Y ACADEMIAS</span>
     </div>
   </section>
 
-  <div class="home-promotion">
+  <div class="home-promotion" data-hero-divider>
     <SectionWave />
     <div class="container"><PromotionCountdown /></div>
   </div>
@@ -217,6 +216,12 @@ const mobileRoles = [
 
 <style>
   .home-promotion { position: relative; --wave-color: #f8f8ef; background: var(--wave-color); padding-top: clamp(35px, 5vw, 65px); }
+  @media (prefers-reduced-motion: no-preference) {
+    .home-promotion :global(.section-wave) {
+      transform: scaleY(var(--hero-divider-scale, 1));
+      transform-origin: center bottom;
+    }
+  }
   .home-promotion :global(.pricing-promo) { margin-bottom: 0; }
   .home-promotion + :global(.product-tour .tour-heading) { padding-top: clamp(55px, 6vw, 85px); }
   .product-details {

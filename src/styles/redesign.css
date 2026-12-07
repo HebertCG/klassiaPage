@@ -285,8 +285,6 @@ h1, h2 { text-wrap: initial; }
 .footer h2 { color: #9db8bf; }
 .footer-cta { background: #d9fa68; color: #142e37; font-size: .75rem; }
 .footer-cta:hover { background: #edffb2; }
-.whatsapp-icon { background: #18854b; }
-.social-link:hover { box-shadow: 0 14px 30px #142e3730; }
 .cookie-banner { border-radius: 15px; padding: 18px 22px; }
 .cookie-actions .button, .cookie-dialog-actions .button { padding-inline: 18px; }
 @media (min-width: 980px) { .compare thead th { top: 100px; } }

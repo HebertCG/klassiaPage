@@ -1,6 +1,7 @@
 ---
 import { modules } from '../data/modules';
 import { WHATSAPP_URL } from '../config/contact';
+import SocialLinks from './SocialLinks.astro';
 
 const year = new Date().getFullYear();
 ---
@@ -49,6 +50,7 @@ const year = new Date().getFullYear();
           <a href={WHATSAPP_URL} target="_blank" rel="noreferrer">Contacto por WhatsApp</a>
         </li>
       </ul>
+      <SocialLinks />
     </nav>
 
     <nav aria-labelledby="foot-legal">

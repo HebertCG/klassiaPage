@@ -130,6 +130,30 @@ try {
       await summary.press('Enter');
       assert.equal(await link.isVisible(), true);
     });
+    await check(`Explore arrow and module icons remain clickable near the bottom (${width}px)`, async () => {
+      const clickNearBottom = async (control) => {
+        await control.evaluate((element) => {
+          const rect = element.getBoundingClientRect();
+          window.scrollTo({ top: scrollY + rect.top + rect.height / 2 - innerHeight + 66, behavior: 'instant' });
+        });
+        await control.click();
+      };
+      await clickNearBottom(page.getByRole('link', { name: 'Explorar las vistas de Klassia' }));
+      await page.waitForURL('**/#experiencias');
+      const modules = page.getByRole('region', { name: 'Módulos de Klassia' });
+      const live = modules.locator('details').filter({ has: page.getByRole('heading', { name: 'Klassia en vivo', exact: true }) });
+      const toggle = live.locator('.module-toggle');
+      await clickNearBottom(toggle);
+      assert.equal(await live.evaluate((details) => details.open), true);
+      const image = live.getByRole('img', { name: /ingresar a un repaso en vivo/ });
+      assert.equal(await image.evaluate(async (img) => {
+        img.loading = 'eager';
+        await img.decode();
+        return Math.abs(img.offsetWidth - img.closest('figure').clientWidth) <= 1;
+      }), true, 'The live screenshot leaves blank space in its frame');
+      await clickNearBottom(toggle);
+      assert.equal(await live.evaluate((details) => details.open), false);
+    });
     for (const route of routes) {
       await check(`${route} content, images and layout (${width}px)`, async () => {
         const response = await page.goto(baseURL + route);
@@ -187,6 +211,26 @@ try {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.waitForFunction(() => [...document.querySelectorAll('[data-reveal]')].every((el) => el.dataset.revealed === 'true'));
     await context.close();
+  });
+  await check('Hero waves rise and return when scrolling, with reduced-motion fallback', async () => {
+    const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    try {
+      const page = await context.newPage();
+      await page.goto(baseURL);
+      await page.evaluate(() => window.scrollTo({ top: 400, behavior: 'instant' }));
+      await page.waitForFunction(() => new DOMMatrixReadOnly(getComputedStyle(document.querySelector('.hero-planet')).transform).m42 < -40);
+      await page.evaluate(() => {
+        const dividerTop = document.querySelector('[data-hero-divider]').getBoundingClientRect().top + scrollY;
+        window.scrollTo({ top: dividerTop - innerHeight / 2, behavior: 'instant' });
+      });
+      await page.waitForFunction(() => new DOMMatrixReadOnly(getComputedStyle(document.querySelector('[data-hero-divider] .section-wave')).transform).m22 > 1.2);
+      await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+      await page.waitForFunction(() => new DOMMatrixReadOnly(getComputedStyle(document.querySelector('.hero-planet')).transform).m42 === 0);
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.waitForFunction(() => getComputedStyle(document.querySelector('[data-hero-divider] .section-wave')).transform === 'none');
+    } finally {
+      await context.close();
+    }
   });
   await check('Scroll story changes product view and preserves manual navigation', async () => {
     const context = await browser.newContext({ viewport: { width: 1440, height: 960 } });
