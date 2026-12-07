@@ -2,6 +2,8 @@
 import { modules } from '../data/modules';
 import { WHATSAPP_URL } from '../config/contact';
 import Icon from './Icon.astro';
+import SocialLinks from './SocialLinks.astro';
+import WhatsAppLink from './WhatsAppLink.astro';
 
 interface Props {
   active?: 'platform' | 'academies' | 'about' | 'comparison' | 'security' | 'pricing' | 'blog';
@@ -16,6 +18,7 @@ const { active } = Astro.props;
       <img src="/brand/klassia-logo.svg" width="210" height="60" alt="Klassia" />
     </a>
 
+    <WhatsAppLink inHeader />
     <button
       class="menu-button"
       type="button"
@@ -89,6 +92,7 @@ const { active } = Astro.props;
       <a class="button button-small" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
         Solicitar demo
       </a>
+      <div class="menu-social-links"><SocialLinks /></div>
     </nav>
   </div>
 </header>
@@ -167,3 +171,10 @@ const { active } = Astro.props;
     if (dropdown && !dropdown.contains(event.target as Node)) setDropdown(false);
   });
 </script>
+
+<style>
+  .menu-social-links { display: none; }
+  @media (max-width: 980px) {
+    .menu-social-links { display: block; }
+  }
+</style>

@@ -216,11 +216,9 @@ const mobileRoles = [
 
 <style>
   .home-promotion { position: relative; --wave-color: #f8f8ef; background: var(--wave-color); padding-top: clamp(35px, 5vw, 65px); }
-  @media (prefers-reduced-motion: no-preference) {
-    .home-promotion :global(.section-wave) {
-      transform: scaleY(var(--hero-divider-scale, 1));
-      transform-origin: center bottom;
-    }
+  .home-promotion :global(.section-wave) {
+    transform: var(--hero-divider-transform, none);
+    transform-origin: center bottom;
   }
   .home-promotion :global(.pricing-promo) { margin-bottom: 0; }
   .home-promotion + :global(.product-tour .tour-heading) { padding-top: clamp(55px, 6vw, 85px); }

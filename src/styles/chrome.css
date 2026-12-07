@@ -247,6 +247,7 @@
 .footer {
   background: var(--nav);
   color: #c3cde8;
+  --social-focus: #d9fa68;
   padding-top: clamp(3.5rem, 2.5rem + 3vw, 5.5rem);
 }
 

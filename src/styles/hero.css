@@ -17,6 +17,7 @@
 .round-scroll:hover { transform: rotate(0deg); background: #fffef4; }
 .round-scroll span:first-child { font-size: .56rem; letter-spacing: .13em; font-weight: 800; }
 .round-scroll span:last-child { font-size: 35px; line-height: 1.3; }
+@media (min-width: 981px) { .round-scroll { right: max(6%, 82px); } }
 .hero-side-note { position: absolute; bottom: 35px; left: 5%; font-size: .6rem; font-weight: 800; line-height: 1.5; letter-spacing: .1em; }
 @media (prefers-reduced-motion: no-preference) {
  .hero-title-wrap > * { animation: hero-copy-in .85s var(--ease) both; }
@@ -50,4 +51,4 @@
  .round-scroll span:first-child { font-size: .47rem; }
  .round-scroll span:last-child { font-size: 25px; }
 }
-@media (prefers-reduced-motion: reduce) { .hero-illustration, .hero-planet { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .hero-illustration { transform: none; } }

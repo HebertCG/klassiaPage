@@ -1,0 +1,28 @@
+---
+import SocialLinks from './SocialLinks.astro';
+import WhatsAppLink from './WhatsAppLink.astro';
+---
+
+<nav class="contact-dock" aria-label="Contacto rápido">
+  <SocialLinks />
+  <WhatsAppLink />
+</nav>
+
+<style>
+  .contact-dock { display: none; }
+  @media (min-width: 981px) {
+    .contact-dock {
+      display: grid;
+      justify-items: center;
+      gap: 10px;
+      position: fixed;
+      inset-inline-end: 14px;
+      inset-block-end: 20px;
+      z-index: 55;
+    }
+    .contact-dock :global(.social-links) { flex-direction: column; margin: 0; }
+  }
+  @media (max-height: 350px) {
+    .contact-dock :global(.social-links) { display: none; }
+  }
+</style>

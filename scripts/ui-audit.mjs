@@ -154,6 +154,26 @@ try {
       await clickNearBottom(toggle);
       assert.equal(await live.evaluate((details) => details.open), false);
     });
+    await check(`WhatsApp and social links stay within reach (${width}px)`, async () => {
+      const whatsapp = page.getByRole('link', { name: 'Conversar con Klassia por WhatsApp' });
+      assert.equal(await whatsapp.isVisible(), true);
+      assert.match(await whatsapp.getAttribute('href'), /^https:\/\/(?:wa\.me|api\.whatsapp\.com|web\.whatsapp\.com)\//);
+      const dock = page.getByRole('navigation', { name: 'Contacto rápido' });
+      let social = dock;
+      if (width < 981) {
+        const header = page.getByRole('banner');
+        assert.equal(await header.getByRole('link', { name: 'Conversar con Klassia por WhatsApp' }).count(), 1);
+        await header.getByRole('button', { name: 'Abrir menú', exact: true }).click();
+        social = header.getByRole('navigation', { name: 'Navegación principal' });
+      } else {
+        const bounds = await page.getByRole('region', { name: 'Módulos de Klassia' }).boundingBox();
+        assert.ok(bounds.x + bounds.width < (await dock.boundingBox()).x);
+      }
+      for (const name of ['TikTok', 'Instagram', 'Facebook']) {
+        assert.equal(await social.getByRole('link', { name: `Klassia en ${name}` }).isVisible(), true);
+      }
+      if (width < 981) await page.keyboard.press('Escape');
+    });
     for (const route of routes) {
       await check(`${route} content, images and layout (${width}px)`, async () => {
         const response = await page.goto(baseURL + route);
@@ -212,7 +232,7 @@ try {
     await page.waitForFunction(() => [...document.querySelectorAll('[data-reveal]')].every((el) => el.dataset.revealed === 'true'));
     await context.close();
   });
-  await check('Hero waves rise and return when scrolling, with reduced-motion fallback', async () => {
+  await check('Hero waves follow scrolling with either motion preference', async () => {
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     try {
       const page = await context.newPage();
@@ -227,7 +247,11 @@ try {
       await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
       await page.waitForFunction(() => new DOMMatrixReadOnly(getComputedStyle(document.querySelector('.hero-planet')).transform).m42 === 0);
       await page.emulateMedia({ reducedMotion: 'reduce' });
-      await page.waitForFunction(() => getComputedStyle(document.querySelector('[data-hero-divider] .section-wave')).transform === 'none');
+      await page.waitForFunction(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
+      await page.evaluate(() => window.scrollTo({ top: 400, behavior: 'instant' }));
+      await page.waitForFunction(() => new DOMMatrixReadOnly(getComputedStyle(document.querySelector('.hero-planet')).transform).m42 < -40);
+      assert.equal(await page.locator('.hero-illustration').evaluate((art) => getComputedStyle(art).transform), 'none');
+      assert.equal(await page.locator('.hero-title-wrap button').count(), 0);
     } finally {
       await context.close();
     }

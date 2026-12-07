@@ -1,0 +1,40 @@
+---
+import { WHATSAPP_URL } from '../config/contact';
+
+const { inHeader = false } = Astro.props;
+---
+
+<a class:list={['whatsapp-link', inHeader && 'whatsapp-link-header']} href={WHATSAPP_URL} target="_blank" rel="noreferrer" aria-label="Conversar con Klassia por WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true">
+    <path fill="currentColor" d="M16.04 3.2A12.65 12.65 0 0 0 5.35 22.62L3.2 28.8l6.39-2.06a12.71 12.71 0 1 0 6.45-23.54Zm0 22.14a9.43 9.43 0 0 1-4.81-1.32l-.46-.27-3.79 1.22 1.25-3.69-.3-.48a9.42 9.42 0 1 1 8.11 4.54Zm5.17-7.06c-.28-.14-1.67-.82-1.93-.92-.26-.09-.45-.14-.64.14-.19.28-.73.92-.9 1.11-.16.19-.33.21-.61.07-.28-.14-1.19-.44-2.27-1.4a8.48 8.48 0 0 1-1.57-1.95c-.16-.28-.02-.43.12-.57.13-.12.28-.33.42-.5.14-.16.19-.28.28-.47.09-.18.05-.35-.02-.5-.07-.14-.64-1.54-.87-2.11-.23-.55-.47-.48-.64-.49h-.54c-.19 0-.5.07-.76.35-.26.28-1.03 1.01-1.03 2.47 0 1.45 1.06 2.86 1.2 3.05.14.19 2.07 3.17 5.03 4.45.7.3 1.25.48 1.67.62.7.22 1.33.19 1.84.11.55-.08 1.67-.68 1.9-1.34.23-.65.23-1.22.16-1.34-.07-.12-.26-.19-.54-.33Z" />
+  </svg>
+</a>
+
+<style>
+  .whatsapp-link {
+    display: grid;
+    place-items: center;
+    flex: none;
+    inline-size: 54px;
+    block-size: 54px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: #18854b;
+    color: #fff;
+    box-shadow: 0 5px 14px #142e3740;
+  }
+  .whatsapp-link:hover { background: #13703e; }
+  .whatsapp-link:focus-visible { outline: 2px solid #087da5; outline-offset: 2px; }
+  .whatsapp-link svg { inline-size: 30px; block-size: 30px; }
+  .whatsapp-link-header { display: none; }
+  @media (max-width: 980px) {
+    .whatsapp-link-header {
+      display: grid;
+      margin-inline-start: auto;
+      inline-size: 44px;
+      block-size: 44px;
+      box-shadow: none;
+    }
+    .whatsapp-link-header svg { inline-size: 26px; block-size: 26px; }
+  }
+</style>

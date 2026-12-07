@@ -65,22 +65,25 @@
   const connection = document.querySelector<HTMLElement>('[data-brand-scene]');
   let ticking = false;
   const updateMotion = () => {
-    if (!motionPreference.matches) {
-      if (heroScene) {
-        const rect = heroScene.getBoundingClientRect();
-        if (rect.bottom > 0) {
-          const scroll = Math.max(0, -rect.top);
-          const rise = Math.min(scroll * 0.4, rect.height * 0.25, 240);
-          heroScene.style.setProperty('--hero-shift', `${-rise}px`);
+    const reduce = motionPreference.matches;
+    if (heroScene) {
+      const rect = heroScene.getBoundingClientRect();
+      if (rect.bottom > 0) {
+        const scroll = Math.max(0, -rect.top);
+        const rise = Math.min(scroll * 0.4, rect.height * 0.25, 240);
+        heroScene.style.setProperty('--hero-shift', `${-rise}px`);
+        if (!reduce) {
           heroScene.style.setProperty('--art-shift', `${-Math.min(scroll * 0.035, 28)}px`);
           heroScene.style.setProperty('--art-turn', `${Math.min(scroll * 0.003, 2)}deg`);
         }
       }
-      if (heroDivider) {
-        const { top } = heroDivider.getBoundingClientRect();
-        const phase = Math.min(1, Math.max(0, 1 - top / window.innerHeight));
-        heroDivider.style.setProperty('--hero-divider-scale', String(1 + phase * 0.8));
-      }
+    }
+    if (heroDivider) {
+      const { top } = heroDivider.getBoundingClientRect();
+      const phase = Math.min(1, Math.max(0, 1 - top / window.innerHeight));
+      heroDivider.style.setProperty('--hero-divider-transform', `scaleY(${1 + phase * 0.8})`);
+    }
+    if (!reduce) {
       if (phoneScene) {
         const rect = phoneScene.getBoundingClientRect();
         if (rect.top < window.innerHeight && rect.bottom > 0) {
@@ -108,8 +111,7 @@
   window.addEventListener('scroll', requestMotion, { passive: true });
   window.addEventListener('resize', requestMotion, { passive: true });
   const resetMotion = () => {
-    ['--hero-shift', '--art-shift', '--art-turn'].forEach((name) => heroScene?.style.removeProperty(name));
-    heroDivider?.style.removeProperty('--hero-divider-scale');
+    ['--art-shift', '--art-turn'].forEach((name) => heroScene?.style.removeProperty(name));
     phoneScene?.style.removeProperty('--phone-turn');
     ['--logo-turn', '--logo-rise'].forEach((name) => connection?.style.removeProperty(name));
     if (motionPreference.matches) revealTargets.forEach((item) => item.dataset.revealed = 'true');
