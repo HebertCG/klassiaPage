@@ -74,6 +74,32 @@ try {
         await academyPage.close();
       }
     });
+    await check(`Desktop group and classroom screenshots (${width}px)`, async () => {
+      const gallery = page.getByRole('region', { name: 'Cursos y grupos por dentro' });
+      assert.equal(await gallery.getByRole('img').count(), 4);
+      const zoom = gallery.getByRole('button', { name: /Ampliar captura: Aula docente de Matemática/ });
+      await zoom.click();
+      const dialog = page.getByRole('dialog', { name: 'Vista ampliada del sistema' });
+      await dialog.getByRole('img').evaluate((img) => img.decode());
+      assert.equal(await dialog.getAttribute('data-portrait'), 'false');
+      assert.match(await dialog.getByRole('img').getAttribute('src'), /curso-docente\.webp$/);
+      await page.keyboard.press('Escape');
+    });
+    await check(`Mobile galleries for all roles and portrait screenshots (${width}px)`, async () => {
+      const gallery = page.getByRole('region', { name: 'Así se ve Klassia en el celular' });
+      for (const role of ['Administración', 'Docentes', 'Estudiantes']) {
+        assert.equal(await gallery.getByRole('region', { name: role }).getByRole('img').count(), 2);
+      }
+      const zoom = gallery.getByRole('button', { name: /Ampliar captura: Aula móvil del docente/ });
+      await zoom.focus();
+      await zoom.press('Enter');
+      const dialog = page.getByRole('dialog', { name: 'Vista ampliada del sistema' });
+      await dialog.getByRole('img').evaluate((img) => img.decode());
+      assert.equal(await dialog.getAttribute('data-portrait'), 'true');
+      assert.match(await dialog.getByRole('img').getAttribute('src'), /curso-docente-movil\.webp$/);
+      await page.keyboard.press('Escape');
+      assert.equal(await zoom.evaluate((button) => button === document.activeElement), true);
+    });
     await check(`Navigation and privacy settings (${width}px)`, async () => {
       await page.evaluate(() => window.scrollTo(0, 0));
       if (width < 981) await page.getByRole('button', { name: 'Abrir menú', exact: true }).click();

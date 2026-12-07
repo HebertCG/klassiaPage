@@ -16,7 +16,7 @@ interface Props {
   /** Present a mobile screenshot inside a phone frame */
   phone?: boolean;
   caption?: string;
-  /** Replace the static screenshot with a real demo video. Poster reuses the -1x screenshot. */
+  /** Replace the static screenshot with a real demo video. */
   videoSrc?: string;
 }
 
@@ -35,6 +35,7 @@ const {
 
 const half = Math.round(width / 2);
 const poster = `/product/${shot}-1x.webp`;
+const fullShot = `/product/${shot}.webp`;
 ---
 
 <figure class:list={['shot', chrome && 'shot-chrome', phone && 'shot-phone']}>
@@ -51,7 +52,7 @@ const poster = `/product/${shot}-1x.webp`;
       <video
         class="shot-video"
         src={videoSrc}
-        poster={poster}
+        poster={phone ? fullShot : poster}
         width={half}
         height={Math.round(height / 2)}
         controls
@@ -62,7 +63,7 @@ const poster = `/product/${shot}-1x.webp`;
     ) : (
       <img
         src={poster}
-        srcset={`${poster} ${half}w, /product/${shot}.webp ${width}w`}
+        srcset={`${poster} ${half}w, ${fullShot} ${width}w`}
         sizes={sizes}
         width={half}
         height={Math.round(height / 2)}
@@ -76,7 +77,7 @@ const poster = `/product/${shot}-1x.webp`;
   {caption && <figcaption>{caption}</figcaption>}
   {
     !videoSrc && (
-      <button class="shot-zoom" type="button" aria-label={`Ampliar captura: ${alt}`} data-shot-zoom={`/product/${shot}.webp`} data-shot-alt={alt} data-shot-phone={String(phone)} hidden><Icon name="search" size={17} /></button>
+      <button class="shot-zoom" type="button" aria-label={`Ampliar captura: ${alt}`} data-shot-zoom={fullShot} data-shot-alt={alt} data-shot-phone={String(phone)} hidden><Icon name="search" size={17} /></button>
     )
   }
 </figure>

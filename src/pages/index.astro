@@ -20,9 +20,9 @@ const roles = [
       ['Decisiones con contexto', 'Promedios, asistencia y entregas que salen del sistema, no de un consolidado manual.']
     ],
     shot: 'dashboard-admin',
-    alt: 'Panel de administración de Klassia con alumnos activos, asistencia del día, entregas por revisar y clases de hoy',
-    w: 2960,
-    h: 1472
+    alt: 'Panel de administración de Klassia con el resumen de alumnos, docentes y asistencia, y la agenda académica',
+    w: 1536,
+    h: 674
   },
   {
     eyebrow: 'Docentes',
@@ -34,9 +34,9 @@ const roles = [
       ['Evaluar sin rehacer', 'Exámenes con fórmulas e imágenes, e importación del banco que ya tiene en Word.']
     ],
     shot: 'panel-docente',
-    alt: 'Panel del docente en Klassia con sus cursos, siguiente clase, rendimiento por curso y pendientes de la semana',
-    w: 2960,
-    h: 1408
+    alt: 'Panel docente de Klassia con la próxima clase, los grupos y el resumen de alumnos, materiales y tareas',
+    w: 1536,
+    h: 674
   },
   {
     eyebrow: 'Estudiantes',
@@ -48,9 +48,40 @@ const roles = [
       ['Su propio avance', 'Notas por curso, asistencia del ciclo y la próxima evaluación.']
     ],
     shot: 'panel-alumno',
-    alt: 'Panel del estudiante en Klassia con su siguiente clase, tareas pendientes, notas por curso y asistencia del ciclo',
-    w: 2960,
-    h: 1536
+    alt: 'Panel del estudiante en Klassia con su próxima clase, porcentaje de asistencia y cursos',
+    w: 1536,
+    h: 674
+  }
+];
+
+const desktopDetails = [
+  { shot: 'grupo-admin', title: 'Administración · Gestión de un grupo', alt: 'Detalle de un grupo con sus cursos y docentes asignados', height: 674 },
+  { shot: 'grupo-docente', title: 'Docentes · Cursos del grupo', alt: 'Vista del docente con los cursos que dicta dentro de un grupo', height: 674 },
+  { shot: 'curso-docente', title: 'Docentes · Aula de Matemática', alt: 'Aula docente de Matemática con materiales por semana y accesos a tareas, exámenes y alumnos', height: 674 },
+  { shot: 'contenido', title: 'Estudiantes · Aula de Matemática', alt: 'Aula del estudiante con los materiales de Matemática organizados por semana', height: 730 }
+];
+
+const mobileRoles = [
+  {
+    role: 'Administración',
+    shots: [
+      { shot: 'admin-movil', title: 'Panel principal', alt: 'Panel móvil de administración con la próxima actividad y el resumen de la academia' },
+      { shot: 'grupo-admin-movil', title: 'Gestión del grupo', alt: 'Detalle móvil de un grupo con sus cursos y docentes asignados' }
+    ]
+  },
+  {
+    role: 'Docentes',
+    shots: [
+      { shot: 'grupo-docente-movil', title: 'Cursos del grupo', alt: 'Vista móvil del docente con los cursos que dicta dentro de un grupo' },
+      { shot: 'curso-docente-movil', title: 'Aula de Matemática', alt: 'Aula móvil del docente con materiales por semana y accesos a tareas y exámenes' }
+    ]
+  },
+  {
+    role: 'Estudiantes',
+    shots: [
+      { shot: 'curso-movil', title: 'Materiales del curso', alt: 'Aula móvil del estudiante con materiales de Matemática organizados por semana' },
+      { shot: 'horario-movil', title: 'Horario semanal', alt: 'Horario móvil del estudiante con sus clases organizadas por día' }
+    ]
   }
 ];
 ---
@@ -85,6 +116,21 @@ const roles = [
 
 <ProductTour roles={roles} />
 
+  <section class="product-details" aria-labelledby="product-details-title">
+    <div class="container">
+      <h2 id="product-details-title">Cursos y grupos por dentro</h2>
+      <ul class="product-details-grid" role="list">
+        {desktopDetails.map(({ shot, title, alt, height }) => (
+          <li>
+            <h3>{title}</h3>
+            <Shot shot={shot} alt={alt} width={1536} height={height} sizes="(max-width: 700px) 94vw, 560px" chrome={false} />
+          </li>
+        ))}
+      </ul>
+      <a class="text-link" href="#en-tu-celular">Ver Klassia en el celular <Icon name="arrow" size={18} /></a>
+    </div>
+  </section>
+
   <section class="demo-reel" id="video">
     <div class="container demo-reel-head"><p class="eyebrow">VE KLASSIA EN ACCIÓN</p><h2>Un recorrido real,<br /><em>no una maqueta.</em></h2><p>Conoce el panel, los módulos y el trabajo diario de administración, docentes y estudiantes en un video corto.</p></div>
     <div class="container demo-reel-media">
@@ -107,13 +153,31 @@ const roles = [
       <div class="pocket-phone" data-phone-scene><div class="pocket-disc" aria-hidden="true"></div><span class="pocket-star" aria-hidden="true">✳</span><Shot shot="alumno-movil" alt="Recorrido en video de Klassia para estudiantes: clases, tareas y progreso" width={780} height={1602} sizes="(max-width: 600px) 260px, 320px" chrome={false} phone videoSrc="/videos/klassia-pocket.mp4" /></div>
       <div class="pocket-copy pocket-copy-right"><span class="pocket-number">02 / TU AVANCE</span><h3>Aprender.<br />Y ver cómo vas.</h3><p>Las separatas están en su curso, no perdidas en un chat. Notas por curso, asistencia del ciclo y la próxima evaluación, en su propio espacio.</p><a class="text-link" href="/plataforma/contenido-y-tareas/">Ver materiales y tareas por curso <Icon name="arrow" size={18} /></a></div>
     </div>
+    <section class="container mobile-gallery" aria-labelledby="mobile-gallery-title">
+      <h3 id="mobile-gallery-title">Así se ve Klassia en el celular</h3>
+      <div class="mobile-gallery-roles">
+        {mobileRoles.map(({ role, shots }) => (
+          <section aria-label={role}>
+            <h4>{role}</h4>
+            <ul class="mobile-gallery-grid" role="list">
+              {shots.map(({ shot, title, alt }) => (
+                <li>
+                  <Shot shot={shot} alt={alt} width={390} height={844} sizes="(max-width: 500px) 44vw, 190px" chrome={false} phone />
+                  <p>{title}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </section>
   </section>
 
   <section class="live-playground" aria-labelledby="live-title">
     <div class="container live-top"><p class="eyebrow"><span class="status-dot"></span> KLASSIA EN VIVO</p><span>APRENDER TAMBIÉN PUEDE SER JUGAR</span></div>
     <div class="container live-layout">
       <div class="live-copy"><h2 id="live-title">Que empiece<br /><em>el repaso.</em><span class="live-star" aria-hidden="true">✹</span></h2><p>Proyecta un PIN, los alumnos entran desde su celular y responden contra reloj. El docente ve en qué se equivocan antes de explicar, y la tabla de posiciones mantiene al grupo despierto hasta el final.</p><a class="button button-primary" href="/plataforma/klassia-en-vivo/">Ver cómo funciona <span class="button-arrow">↗</span></a></div>
-      <div class="live-product"><span class="live-label"><Icon name="spark" size={16} />EL REPASO QUE LA CLASE SÍ QUIERE HACER</span><Shot shot="klassia-en-vivo" alt="Sesión de Klassia en vivo con PIN de acceso, pregunta proyectada, tabla de posiciones y respuestas en tiempo real" width={2960} height={1352} chrome={false} /><div class="live-bottom"><span>Un PIN.</span><span>Todo el grupo.</span><span>En tiempo real. ↗</span></div></div>
+      <div class="live-product"><span class="live-label"><Icon name="spark" size={16} />EL REPASO QUE LA CLASE SÍ QUIERE HACER</span><Shot shot="klassia-en-vivo" alt="Pantalla de Klassia para ingresar a un repaso en vivo con un PIN de seis dígitos" width={820} height={670} chrome={false} /><div class="live-bottom"><span>Un PIN.</span><span>Todo el grupo.</span><span>En tiempo real. ↗</span></div></div>
     </div>
   </section>
 
@@ -155,6 +219,66 @@ const roles = [
   .home-promotion { position: relative; --wave-color: #f8f8ef; background: var(--wave-color); padding-top: clamp(35px, 5vw, 65px); }
   .home-promotion :global(.pricing-promo) { margin-bottom: 0; }
   .home-promotion + :global(.product-tour .tour-heading) { padding-top: clamp(55px, 6vw, 85px); }
+  .product-details {
+    padding-block: clamp(50px, 7vw, 96px);
+    background: #f8f8ef;
+    text-align: center;
+  }
+  .product-details h2 { font-size: clamp(2.1rem, 4.5vw, 3.8rem); text-wrap: balance; }
+  .product-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(24px, 4vw, 52px);
+    margin: clamp(22px, 4vw, 48px) 0 26px;
+    padding: 0;
+    list-style: none;
+    text-align: start;
+  }
+  .product-details-grid h3 { font-size: 1rem; margin-block-end: 10px; }
+  .product-details .text-link { min-block-size: 44px; text-decoration: underline; text-underline-offset: .2em; }
+  @media (max-width: 700px) {
+    .product-details-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  .mobile-gallery { margin-block-start: clamp(58px, 8vw, 110px); text-align: center; }
+  .mobile-gallery h3 { font-size: clamp(1.8rem, 3vw, 2.8rem); text-wrap: balance; }
+  .mobile-gallery-roles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(24px, 3vw, 44px);
+    margin-block-start: 32px;
+  }
+  .mobile-gallery-roles h4 { font-size: 1.1rem; margin-block-end: 12px; }
+  .mobile-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(12px, 1.5vw, 20px);
+    max-inline-size: 400px;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+  }
+  .mobile-gallery-grid li { min-inline-size: 0; }
+  .mobile-gallery-grid p { margin-block-start: 12px; font-weight: 750; }
+  .mobile-gallery-grid :global(.shot-phone) {
+    width: min(100%, 240px);
+    margin-inline: auto;
+    padding: 5px;
+    border: 0;
+    border-radius: 22px;
+    background: #142e37;
+    box-shadow: 0 10px 26px #142e3724;
+  }
+  .mobile-gallery-grid :global(.shot-phone img) { border-radius: 17px; }
+  .mobile-gallery-grid :global(.shot-phone::before),
+  .mobile-gallery-grid :global(.shot-phone::after) { display: none; }
+  .mobile-gallery-grid :global(.shot-zoom) { inset-inline-end: 11px; bottom: 11px; }
+  @media (761px <= width < 1024px) {
+    .mobile-gallery-roles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mobile-gallery-roles > section:last-child { grid-column: 1 / -1; width: min(100%, 400px); justify-self: center; }
+  }
+  @media (width < 761px) {
+    .mobile-gallery-roles { grid-template-columns: minmax(0, 1fr); }
+  }
   .institution-links { display: grid; gap: 1.25rem; list-style: none; }
   .institution-links a { display: inline-flex; align-items: center; min-block-size: 44px; font-weight: 750; color: var(--white); text-decoration: underline; text-underline-offset: 0.2em; }
   .institution-links a:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
