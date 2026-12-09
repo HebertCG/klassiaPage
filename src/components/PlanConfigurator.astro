@@ -8,7 +8,6 @@ import { WHATSAPP_URL } from '../config/contact';
     <div class="plan-config" data-plan-config data-contact={WHATSAPP_URL} hidden>
       <label class="config-label" for="config-plan">1. Elige tu plan</label>
       <select id="config-plan" name="plan">{plans.filter(plan => !plan.comingSoon).map(plan => <option value={plan.id}>{plan.name} · S/{plan.price}/mes</option>)}</select>
-      <p class="config-help">Institucional estará disponible próximamente.</p>
       <fieldset><legend>2. Almacenamiento adicional</legend><div class="storage-options">{storageOptions.map((option, i) => <label><input type="radio" name="storage" value={option.id} checked={i === 0} /><span>{option.label}<small>{option.price ? `+ S/${option.price}/mes` : 'Sin costo adicional'}</small></span></label>)}</div></fieldset>
       <div class="config-summary" aria-live="polite" aria-atomic="true">
         <p data-config-description>Plan Inicial · Hasta {number(100)} alumnos activos</p>

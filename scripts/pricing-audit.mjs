@@ -24,7 +24,7 @@ try {
       ['Inicial', '149', '100', '100 GB', 'Backups incluidos'],
       ['Básico', '299', '250', '300 GB', 'Importación masiva de alumnos'],
       ['Profesional', '499', '500', '500 GB', 'Las mismas funciones del Plan Básico'],
-      ['Institucional', '999', '1,000', '1 TB', 'Las mismas funciones del Plan Profesional'],
+      ['Institucional', '999', '1,000', '1 TB', 'Soporte preferencial por correo y WhatsApp'],
     ];
     for (const [i, [name, price, students, storage, feature]] of expected.entries()) {
       const card = cards.nth(i);
@@ -39,17 +39,20 @@ try {
       await card.locator('summary').press('Space');
       assert.equal(await card.locator('.plan-details').getByText(feature, { exact: true }).isVisible(), false);
     }
-    assert.equal(await cards.nth(3).locator('.plan-ribbon').innerText(), 'Próximamente');
-    assert.equal(await cards.nth(3).getByRole('link').count(), 0);
+    const institutional = cards.nth(3);
+    assert.equal(await institutional.locator('.plan-ribbon').innerText(), 'Ya disponible');
+    assert.equal(await institutional.getByText('Soporte preferencial', { exact: true }).isVisible(), true);
+    assert.equal(await institutional.getByRole('link', { name: 'Elegir Institucional' }).isVisible(), true);
     assert.equal(await cards.first().getByText(/Importación masiva/).count(), 0);
     assert.equal(await page.locator('.plan-grid').getByText('Dominio personalizado', { exact: true }).count(), 0);
-    assert.equal(await page.locator('#config-plan option').count(), 3);
+    assert.equal(await page.locator('#config-plan option').count(), 4);
   });
   // Explicit commercial expectations, independent of the implementation's plan data.
   const selections = [
     ['inicial', '100', ['S/149', 'S/174', 'S/248'], ['100 GB', '200 GB', '600 GB']],
     ['basico', '250', ['S/299', 'S/324', 'S/398'], ['300 GB', '400 GB', '800 GB']],
     ['profesional', '500', ['S/499', 'S/524', 'S/598'], ['500 GB', '600 GB', '1 TB']],
+    ['institucional', '1,000', ['S/999', 'S/1,024', 'S/1,098'], ['1 TB', '1,100 GB', '1,500 GB']],
   ];
   for (const [plan, students, totals, capacities] of selections) {
     for (const [i, storage] of ['incluido', '100gb', '500gb'].entries()) {
@@ -61,17 +64,18 @@ try {
         assert.ok((await page.locator('[data-config-description]').innerText()).includes(`Hasta ${students} alumnos activos`));
         const contact = new URL(await page.locator('[data-config-contact]').getAttribute('href'));
         assert.equal(contact.hostname, 'wa.me');
+        assert.ok(contact.searchParams.get('text').toLowerCase().includes(`plan ${plan === 'basico' ? 'básico' : plan}`));
         assert.ok(contact.searchParams.get('text').includes(`Total mensual: ${totals[i]} (IGV incluido).`));
       });
     }
   }
   await check('Card selection, focus and keyboard storage selection', async () => {
-    await page.getByRole('link', { name: 'Elegir Básico' }).click();
-    assert.equal(await page.locator('#config-plan').inputValue(), 'basico');
+    await page.getByRole('link', { name: 'Elegir Institucional' }).press('Enter');
+    assert.equal(await page.locator('#config-plan').inputValue(), 'institucional');
     assert.equal(await page.locator('#config-plan').evaluate(el => el === document.activeElement), true);
     await page.locator('input[value="incluido"]').check();
     await page.locator('input[value="incluido"]').press('ArrowDown');
-    assert.equal(await page.locator('[data-config-total]').innerText(), 'S/324/mes');
+    assert.equal(await page.locator('[data-config-total]').innerText(), 'S/1,024/mes');
   });
   await check('Plus and combos show prices and a working add-on contact link', async () => {
     const offers = page.locator('.plus-card, .combo-card');
@@ -91,8 +95,7 @@ try {
   await check('Home summary links preserve plan selection and navigation is active', async () => {
     await page.goto(baseURL);
     assert.equal(await page.locator('.pricing-preview .plan-card').count(), 4);
-    assert.equal(await page.locator('.pricing-preview .plan-ribbon').nth(1).innerText(), 'Próximamente');
-    assert.equal(await page.locator('.pricing-preview .plan-ribbon-active').innerText(), 'Más elegido');
+    assert.deepEqual(await page.locator('.pricing-preview .plan-ribbon-active').allInnerTexts(), ['Más elegido', 'Ya disponible']);
     await page.locator('.pricing-preview').getByRole('link', { name: 'Elegir Profesional' }).click();
     await page.waitForURL('**/planes/?plan=profesional#configura');
     assert.equal(await page.locator('#config-plan').inputValue(), 'profesional');
@@ -100,11 +103,14 @@ try {
     await page.goto(`${baseURL}/planes/?plan=invalid`);
     assert.equal(await page.locator('#config-plan').inputValue(), 'inicial');
   });
-  await check('Institutional query cannot select an upcoming plan', async () => {
-    await page.goto(`${baseURL}/planes/?plan=institucional#configura`);
-    assert.equal(await page.locator('#config-plan').inputValue(), 'inicial');
-    assert.equal(await page.locator('[data-config-total]').innerText(), 'S/149/mes');
-    assert.equal(await page.locator('#config-plan option[value="institucional"]').count(), 0);
+  await check('Institutional selection from Home, monthly price and support FAQ', async () => {
+    await page.goto(baseURL);
+    await page.locator('.pricing-preview').getByRole('link', { name: 'Elegir Institucional' }).click();
+    await page.waitForURL('**/planes/?plan=institucional#configura');
+    assert.equal(await page.locator('#config-plan').inputValue(), 'institucional');
+    assert.equal(await page.locator('[data-config-total]').innerText(), 'S/999/mes');
+    await page.getByText('¿Ya puedo contratar el Plan Institucional?', { exact: false }).click();
+    assert.equal(await page.getByText(/atención prioritaria por correo y WhatsApp/).isVisible(), true);
   });
   await check('Plus arrow navigates to the Plus section; old beta is removed', async () => {
     await page.goto(`${baseURL}/planes/`);

@@ -35,10 +35,10 @@ export const plans: Plan[] = [
     features: ['Las mismas funciones del Plan Básico', 'Capacidad para hasta 500 alumnos activos', '500 GB de almacenamiento']
   },
   {
-    id: 'institucional', name: 'Institucional', price: 999, comingSoon: true, students: 1000, storageGB: 1000,
+    id: 'institucional', name: 'Institucional', price: 999, badge: 'Ya disponible', students: 1000, storageGB: 1000,
     description: 'El siguiente nivel para instituciones con más alumnos.', tone: 'coral', inherits: 'Profesional',
-    highlights: ['Todas las funciones de Profesional', 'Importación masiva y exportación', 'Más capacidad para tu institución'],
-    features: ['Las mismas funciones del Plan Profesional', 'Capacidad para hasta 1,000 alumnos activos', '1 TB de almacenamiento'],
+    highlights: ['Todas las funciones de Profesional', 'Importación masiva y exportación', 'Soporte preferencial'],
+    features: ['Las mismas funciones del Plan Profesional', 'Capacidad para hasta 1,000 alumnos activos', '1 TB de almacenamiento', 'Soporte preferencial por correo y WhatsApp'],
     upcomingFeatures: ['Administración de múltiples sedes', 'Integraciones mediante API', 'Roles y permisos avanzados']
   }
 ];
